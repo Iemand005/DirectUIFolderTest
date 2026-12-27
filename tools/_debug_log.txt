@@ -1,1 +1,35 @@
-[26592] CElementProvider: site->QueryInterface(IFolderView): hr=0x80004002
+[19952] CElementProvider: site->QueryInterface(IFolderView): hr=0x80004002
+[19952] CElementProvider: site->QueryInterface(IServiceProvider): hr=0x00000000
+[19952] CElementProvider: site QueryService(SID_STopLevelBrowser, IShellBrowser): hr=0x00000000
+[19952] CElementProvider: IShellBrowser::QueryActiveShellView: hr=0x00000000
+[19952] CElementProvider: IShellView->QueryInterface(IFolderView): hr=0x00000000
+[19952] CElementProvider: IFolderView::GetFolder(IPersistFolder2): hr=0x00000000
+[19952] CElementProvider: IPersistFolder2::GetCurFolder: hr=0x00000000
+[19952] CElementProvider: folder path: C:\Users\Lasse\Documents\Projects\DirectUIFolderTest\preview-scratch.{0CA01306-F614-480E-BEB7-5261E6DC32A4}
+[19952] CElementProvider: FindBrowserHost: no root element
+[19952] CElementProvider: UpdateFolderPath: browser host not found
+[19952] CHelloBrowserHost: CreateHWND: start
+[19952] CHelloBrowserHost: no folder path: using built-in page
+[19952] CHelloBrowserHost: using built-in page: C:\Users\Lasse\Documents\Projects\DirectUIFolderTest\build\Debug-x64\HelloBrowserCpl\builtin.html
+[19952] CHelloBrowserHost: UrlCreateFromPathW: hr=0x00000000
+[19952] CHelloBrowserHost: IWebBrowser2::Navigate: hr=0x00000000
+[19952] CElementProvider: site->QueryInterface(IFolderView): hr=0x80004002
+[19952] CElementProvider: site->QueryInterface(IServiceProvider): hr=0x00000000
+[19952] CElementProvider: site QueryService(SID_STopLevelBrowser, IShellBrowser): hr=0x00000000
+[19952] CElementProvider: IShellBrowser::QueryActiveShellView: hr=0x00000000
+[19952] CElementProvider: IShellView->QueryInterface(IFolderView): hr=0x00000000
+[19952] CElementProvider: IFolderView::GetFolder(IPersistFolder2): hr=0x00000000
+[19952] CElementProvider: IPersistFolder2::GetCurFolder: hr=0x00000000
+[19952] CElementProvider: folder path: C:\Users\Lasse\Documents\Projects\DirectUIFolderTest\preview-scratch.{0CA01306-F614-480E-BEB7-5261E6DC32A4}
+[19952] CElementProvider: FindBrowserHost: browserHost element not found
+[19952] CElementProvider: UpdateFolderPath: browser host not found
+[19952] CElementProvider: site->QueryInterface(IFolderView): hr=0x80004002
+[19952] CElementProvider: site->QueryInterface(IServiceProvider): hr=0x00000000
+[19952] CElementProvider: site QueryService(SID_STopLevelBrowser, IShellBrowser): hr=0x00000000
+[19952] CElementProvider: IShellBrowser::QueryActiveShellView: hr=0x00000000
+[19952] CElementProvider: IShellView->QueryInterface(IFolderView): hr=0x00000000
+[19952] CElementProvider: IFolderView::GetFolder(IPersistFolder2): hr=0x00000000
+[19952] CElementProvider: IPersistFolder2::GetCurFolder: hr=0x00000000
+[19952] CElementProvider: folder path: C:\Users\Lasse\Documents\Projects\DirectUIFolderTest\preview-scratch.{0CA01306-F614-480E-BEB7-5261E6DC32A4}
+[19952] CElementProvider: FindBrowserHost: browserHost element not found
+[19952] CElementProvider: UpdateFolderPath: browser host not found

@@ -60,6 +60,7 @@ public static class DbgCapture
                     int pid = Marshal.ReadInt32(view, 0);
                     string msg = Marshal.PtrToStringAnsi(new IntPtr(view.ToInt64() + 4));
                     sw.WriteLine("[" + pid + "] " + msg);
+                    SetEvent(ready);
                 }
             }
         }
