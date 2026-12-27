@@ -1,11 +1,12 @@
 <duixml>
   <stylesheets>
-    <style resid="hello">
+    <style resid="browser">
       <Element background="argb(0,0,0,0)"/>
-      <RichText background="argb(0,0,0,0)" foreground="Windowtext" font="messagefont;150%"/>
+      <RichText background="argb(0,0,0,0)" foreground="Windowtext" font="messagefont;125%"/>
     </style>
   </stylesheets>
-  <Element resid="main" sheet="hello" layout="borderlayout()" background="Window" padding="rect(20rp,20rp,20rp,20rp)">
-    <RichText layoutpos="top" content="Hello World from DirectUI!"/>
+  <Element resid="main" sheet="browser" layout="borderlayout()" background="Window" padding="rect(20rp,20rp,20rp,20rp)">
+    <RichText layoutpos="top" content="Hello Browser"/>
+    <HelloBrowserHost layoutpos="client" background="Window" margin="rect(0rp,10rp,0rp,0rp)"/>
   </Element>
 </duixml>

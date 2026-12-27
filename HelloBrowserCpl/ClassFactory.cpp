@@ -49,7 +49,7 @@ HRESULT CClassFactory::CreateInstance(IUnknown* punkOuter, REFIID riid, void** p
 	{
 		return CLASS_E_NOAGGREGATION;
 	}
-	if (m_rclsid != CLSID_HelloProvider)
+	if (m_rclsid != CLSID_HelloBrowserProvider)
 	{
 		return CLASS_E_CLASSNOTAVAILABLE;
 	}

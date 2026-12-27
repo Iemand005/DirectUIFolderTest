@@ -92,7 +92,7 @@ STDMETHODIMP CElementProvider::CreateDUI(DirectUI::IXElementCP* pcp, HWND* phwnd
 	{
 		WCHAR buffer[96];
 		StringCchPrintfW(buffer, ARRAYSIZE(buffer), L"CElementProvider::CreateDUI failed: 0x%08X", (unsigned int)hr);
-		MessageBoxW(nullptr, buffer, L"HelloCpl", MB_ICONERROR);
+		MessageBoxW(nullptr, buffer, L"HelloBrowserCpl", MB_ICONERROR);
 	}
 	return hr;
 }

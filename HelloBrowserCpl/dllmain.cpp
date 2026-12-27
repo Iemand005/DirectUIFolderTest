@@ -9,16 +9,16 @@
 HINSTANCE g_hInst = nullptr;
 LONG g_cRefModule = 0;
 
-static const WCHAR c_szFolderGuid[]          = L"{33266D85-6035-474C-B85C-ABF5A504AA03}";
-static const WCHAR c_szFolderKey[]           = L"CLSID\\{33266D85-6035-474C-B85C-ABF5A504AA03}";
-static const WCHAR c_szProviderKey[]         = L"CLSID\\{8EECBDA7-A02D-4899-B370-4796A607D3A5}";
-static const WCHAR c_szFolderDefaultIcon[]   = L"CLSID\\{33266D85-6035-474C-B85C-ABF5A504AA03}\\DefaultIcon";
-static const WCHAR c_szFolderInproc[]        = L"CLSID\\{33266D85-6035-474C-B85C-ABF5A504AA03}\\InprocServer32";
-static const WCHAR c_szFolderShellFolder[]   = L"CLSID\\{33266D85-6035-474C-B85C-ABF5A504AA03}\\ShellFolder";
-static const WCHAR c_szFolderInstance[]      = L"CLSID\\{33266D85-6035-474C-B85C-ABF5A504AA03}\\Instance";
-static const WCHAR c_szFolderInitPropBag[]   = L"CLSID\\{33266D85-6035-474C-B85C-ABF5A504AA03}\\Instance\\InitPropertyBag";
-static const WCHAR c_szProviderInproc[]      = L"CLSID\\{8EECBDA7-A02D-4899-B370-4796A607D3A5}\\InprocServer32";
-static const WCHAR c_szNamespaceKey[]        = L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ControlPanel\\NameSpace\\{33266D85-6035-474C-B85C-ABF5A504AA03}";
+static const WCHAR c_szFolderGuid[]          = L"{0CA01306-F614-480E-BEB7-5261E6DC32A4}";
+static const WCHAR c_szFolderKey[]           = L"CLSID\\{0CA01306-F614-480E-BEB7-5261E6DC32A4}";
+static const WCHAR c_szProviderKey[]         = L"CLSID\\{F158AEFF-1848-493D-8DB6-639A3F86E43A}";
+static const WCHAR c_szFolderDefaultIcon[]   = L"CLSID\\{0CA01306-F614-480E-BEB7-5261E6DC32A4}\\DefaultIcon";
+static const WCHAR c_szFolderInproc[]        = L"CLSID\\{0CA01306-F614-480E-BEB7-5261E6DC32A4}\\InprocServer32";
+static const WCHAR c_szFolderShellFolder[]   = L"CLSID\\{0CA01306-F614-480E-BEB7-5261E6DC32A4}\\ShellFolder";
+static const WCHAR c_szFolderInstance[]      = L"CLSID\\{0CA01306-F614-480E-BEB7-5261E6DC32A4}\\Instance";
+static const WCHAR c_szFolderInitPropBag[]   = L"CLSID\\{0CA01306-F614-480E-BEB7-5261E6DC32A4}\\Instance\\InitPropertyBag";
+static const WCHAR c_szProviderInproc[]      = L"CLSID\\{F158AEFF-1848-493D-8DB6-639A3F86E43A}\\InprocServer32";
+static const WCHAR c_szNamespaceKey[]        = L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ControlPanel\\NameSpace\\{0CA01306-F614-480E-BEB7-5261E6DC32A4}";
 static const WCHAR c_szApprovedKey[]         = L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved";
 
 void DllAddRef()
@@ -45,7 +45,7 @@ BOOL APIENTRY DllMain(HINSTANCE hInstance, DWORD dwReason, void* lpReserved)
 STDAPI DllGetClassObject(REFCLSID rclsid, REFIID riid, void** ppv)
 {
 	*ppv = nullptr;
-	if (rclsid != CLSID_HelloProvider)
+	if (rclsid != CLSID_HelloBrowserProvider)
 	{
 		return CLASS_E_CLASSNOTAVAILABLE;
 	}
@@ -110,8 +110,8 @@ static HRESULT WriteApproved()
 	}
 
 	ls = RegSetValueExW(hKey, c_szFolderGuid, 0, REG_SZ,
-		reinterpret_cast<const BYTE*>(L"Hello DirectUI"),
-		static_cast<DWORD>((lstrlenW(L"Hello DirectUI") + 1) * sizeof(WCHAR)));
+		reinterpret_cast<const BYTE*>(L"Hello Browser"),
+		static_cast<DWORD>((lstrlenW(L"Hello Browser") + 1) * sizeof(WCHAR)));
 	RegCloseKey(hKey);
 	return HRESULT_FROM_WIN32(ls);
 }
@@ -130,10 +130,10 @@ STDAPI DllRegisterServer()
 	HRESULT hr = S_OK;
 
 	// Control Panel folder CLSID
-	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_CLASSES_ROOT, c_szFolderKey, nullptr, L"Hello DirectUI");
+	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_CLASSES_ROOT, c_szFolderKey, nullptr, L"Hello Browser");
 	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_CLASSES_ROOT, c_szFolderKey, L"InfoTip", L"DirectUI hello world");
 	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_CLASSES_ROOT, c_szFolderKey, L"System.ControlPanel.Category", L"1,5");
-	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_CLASSES_ROOT, c_szFolderKey, L"System.ApplicationName", L"Lasse.HelloDirectUI");
+	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_CLASSES_ROOT, c_szFolderKey, L"System.ApplicationName", L"Lasse.HelloBrowser");
 	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_CLASSES_ROOT, c_szFolderDefaultIcon, nullptr,
 		L"%SystemRoot%\\System32\\imageres.dll,-3", REG_EXPAND_SZ);
 	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_CLASSES_ROOT, c_szFolderInproc, nullptr, szModulePath);
@@ -149,7 +149,7 @@ STDAPI DllRegisterServer()
 	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_CLASSES_ROOT, c_szProviderInproc, L"ThreadingModel", L"Apartment");
 
 	// Control Panel namespace and approved shell extension
-	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_LOCAL_MACHINE, c_szNamespaceKey, nullptr, L"Hello DirectUI");
+	if (SUCCEEDED(hr)) hr = SetStringValue(HKEY_LOCAL_MACHINE, c_szNamespaceKey, nullptr, L"Hello Browser");
 	if (SUCCEEDED(hr)) hr = WriteApproved();
 
 	if (FAILED(hr))
