@@ -1,6 +1,7 @@
 #include <strsafe.h>
 
 #include "ElementProvider.h"
+#include "BrowserHost.h"
 #include "Guid.h"
 
 extern HINSTANCE g_hInst;
@@ -19,6 +20,14 @@ CElementProvider::CElementProvider() : _site(nullptr), _processInit(false), _thr
 	else
 	{
 		_processInit = true;
+
+		hr = CHelloBrowserHost::Register();
+		if (FAILED(hr))
+		{
+			WCHAR buffer[96];
+			StringCchPrintfW(buffer, ARRAYSIZE(buffer), L"CElementProvider: CHelloBrowserHost::Register failed: 0x%08X", (unsigned int)hr);
+			OutputDebugStringW(buffer);
+		}
 	}
 
 	hr = DirectUI::InitThread(2);

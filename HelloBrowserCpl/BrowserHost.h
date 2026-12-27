@@ -20,11 +20,19 @@ public:
 
 	DirectUI::IClassInfo* GetClassInfoW() override;
 	void OnDestroy() override;
+	// The submodule headers declare IDuiBehavior inside DirectUI, while the real
+	// dui70.dll exports Element::AddBehavior/RemoveBehavior with a global
+	// IDuiBehavior. Override both so our vtable does not import the mismatched
+	// decorated names. This host never uses behaviors.
+	HRESULT AddBehavior(DirectUI::IDuiBehavior* pBehavior) override;
+	HRESULT RemoveBehavior(DirectUI::IDuiBehavior* pBehavior) override;
 
 protected:
 	HWND CreateHWND(HWND hwndParent) override;
 
 private:
+	static DirectUI::IClassInfo* s_pClassInfo;
+
 	CComPtr<IWebBrowser2> _browser;
 	HWND _hwndAx = nullptr;
 };

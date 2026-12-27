@@ -1,6 +1,10 @@
 #include <windows.h>
 #include <olectl.h>
 #include <shlwapi.h>
+#include <atlbase.h>
+#include <atlwin.h>
+#include <atlhost.h>
+#include <exdisp.h>
 
 #include "ClassFactory.h"
 #include "Guid.h"
@@ -21,6 +25,12 @@ static const WCHAR c_szProviderInproc[]      = L"CLSID\\{F158AEFF-1848-493D-8DB6
 static const WCHAR c_szNamespaceKey[]        = L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ControlPanel\\NameSpace\\{0CA01306-F614-480E-BEB7-5261E6DC32A4}";
 static const WCHAR c_szApprovedKey[]         = L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved";
 
+class CHelloBrowserModule : public CAtlDllModuleT<CHelloBrowserModule>
+{
+};
+
+static CHelloBrowserModule _AtlModule;
+
 void DllAddRef()
 {
 	InterlockedIncrement(&g_cRefModule);
@@ -33,13 +43,12 @@ void DllRelease()
 
 BOOL APIENTRY DllMain(HINSTANCE hInstance, DWORD dwReason, void* lpReserved)
 {
-	(void)lpReserved;
 	if (dwReason == DLL_PROCESS_ATTACH)
 	{
 		g_hInst = hInstance;
 		DisableThreadLibraryCalls(hInstance);
 	}
-	return TRUE;
+	return _AtlModule.DllMain(dwReason, lpReserved);
 }
 
 STDAPI DllGetClassObject(REFCLSID rclsid, REFIID riid, void** ppv)
