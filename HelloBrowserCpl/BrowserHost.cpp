@@ -66,10 +66,12 @@ DirectUI::IClassInfo* CHelloBrowserHost::GetClassInfoW()
 
 void CHelloBrowserHost::SetFolderPath(PCWSTR pszFolderPath)
 {
-	_folderPath = pszFolderPath ? pszFolderPath : L"";
+	std::wstring newPath = pszFolderPath ? pszFolderPath : L"";
+	bool changed = (_folderPath != newPath);
+	_folderPath = newPath;
 	LogText(L"SetFolderPath", _folderPath.c_str());
 
-	if (_browser)
+	if (_browser && changed)
 	{
 		NavigateToTarget();
 	}
