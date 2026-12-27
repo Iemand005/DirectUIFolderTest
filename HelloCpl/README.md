@@ -62,6 +62,8 @@ explorer "shell:::{33266D85-6035-474C-B85C-ABF5A504AA03}"
 ```
 
 It also appears in Control Panel under `System.ApplicationName` = `Lasse.HelloDirectUI`.
+Run `.\tools\New-HelloFolder.ps1` to create an empty `Hello DirectUI.{33266D85-6035-474C-B85C-ABF5A504AA03}` folder on your Desktop (`-Parent` / `-Name` to customize); double-click it to open the page, and delete only that folder to remove it.
+Keep the folder empty: any files inside it would be hidden behind the page.
 
 ## Debug
 
