@@ -7,6 +7,6 @@
   </stylesheets>
   <Element resid="main" sheet="browser" layout="borderlayout()" background="Window" padding="rect(20rp,20rp,20rp,20rp)">
     <RichText layoutpos="top" content="Hello Browser"/>
-    <HelloBrowserHost id="browserHost" layoutpos="client" background="Window" margin="rect(0rp,10rp,0rp,0rp)"/>
+    <HelloBrowserHost id="atom(browserHost)" layoutpos="client" background="Window" margin="rect(0rp,10rp,0rp,0rp)"/>
   </Element>
 </duixml>
