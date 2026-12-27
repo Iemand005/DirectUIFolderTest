@@ -1,0 +1,1 @@
+isnpiderd by rectivy11's sample my old attempt failed becaues im' a dumb ass fuck
