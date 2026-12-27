@@ -1,0 +1,11 @@
+<duixml>
+  <stylesheets>
+    <style resid="hello">
+      <Element background="argb(0,0,0,0)"/>
+      <RichText background="argb(0,0,0,0)" foreground="Windowtext" font="messagefont;150%"/>
+    </style>
+  </stylesheets>
+  <Element resid="main" sheet="hello" layout="borderlayout()" background="Window" padding="rect(20rp,20rp,20rp,20rp)">
+    <RichText layoutpos="top" content="Hello World from DirectUI!"/>
+  </Element>
+</duixml>
