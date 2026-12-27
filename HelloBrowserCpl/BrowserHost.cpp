@@ -65,7 +65,7 @@ HWND CHelloBrowserHost::CreateHWND(HWND hwndParent)
 		return nullptr;
 	}
 
-	HWND hwnd = CreateWindowExW(0, L"AtlAxWin", L"Shell.Explorer.2",
+	HWND hwnd = CreateWindowExW(0, _T(ATLAXWIN_CLASS), L"Shell.Explorer.2",
 		WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_CLIPSIBLINGS,
 		0, 0, 0, 0, hwndParent, nullptr, g_hInst, nullptr);
 	if (!hwnd)
