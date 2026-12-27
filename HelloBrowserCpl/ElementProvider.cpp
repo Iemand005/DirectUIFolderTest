@@ -277,6 +277,38 @@ HRESULT STDMETHODCALLTYPE CElementProvider::OptionallyTakeInitialFocus(BOOL* res
 	return S_OK;
 }
 
+static CHelloBrowserHost* FindHostInTree(DirectUI::Element* pe)
+{
+	if (!pe)
+	{
+		return nullptr;
+	}
+	if (pe->GetClassInfoW() && pe->GetClassInfoW() == CHelloBrowserHost::GetClassInfoPtr())
+	{
+		return static_cast<CHelloBrowserHost*>(pe);
+	}
+
+	DirectUI::Value* pvChildren = nullptr;
+	DirectUI::ElementList* children = pe->GetChildren(&pvChildren);
+	CHelloBrowserHost* found = nullptr;
+	if (children)
+	{
+		for (UINT i = 0; i < children->GetSize(); ++i)
+		{
+			found = FindHostInTree(children->GetItem(i));
+			if (found)
+			{
+				break;
+			}
+		}
+	}
+	if (pvChildren)
+	{
+		pvChildren->Release();
+	}
+	return found;
+}
+
 CHelloBrowserHost* CElementProvider::FindBrowserHost()
 {
 	DirectUI::Element* root = GetRoot();
@@ -290,25 +322,12 @@ CHelloBrowserHost* CElementProvider::FindBrowserHost()
 		return nullptr;
 	}
 
-	ATOM atom = GlobalAddAtomW(L"browserHost");
-	if (!atom)
+	CHelloBrowserHost* pHost = FindHostInTree(root);
+	if (!pHost)
 	{
-		LogProviderHr(L"GlobalAddAtomW(browserHost)", HRESULT_FROM_WIN32(GetLastError()));
-		return nullptr;
+		LogProviderText(L"FindBrowserHost", L"HelloBrowserHost element not found");
 	}
-	DirectUI::Element* pe = root->FindDescendent(atom);
-	GlobalDeleteAtom(atom);
-	if (!pe)
-	{
-		LogProviderText(L"FindBrowserHost", L"browserHost element not found");
-		return nullptr;
-	}
-	if (!pe->GetClassInfoW() || pe->GetClassInfoW() != CHelloBrowserHost::GetClassInfoPtr())
-	{
-		LogProviderText(L"FindBrowserHost", L"browserHost has unexpected class");
-		return nullptr;
-	}
-	return static_cast<CHelloBrowserHost*>(pe);
+	return pHost;
 }
 
 void CElementProvider::UpdateFolderPath()
