@@ -9,8 +9,15 @@ DirectUI::IClassInfo* CHelloBrowserHost::s_pClassInfo = nullptr;
 
 static void LogHr(PCWSTR pszWhere, HRESULT hr)
 {
-	WCHAR buffer[160];
-	StringCchPrintfW(buffer, ARRAYSIZE(buffer), L"CHelloBrowserHost: %s failed: 0x%08X", pszWhere, (unsigned int)hr);
+	WCHAR buffer[256];
+	StringCchPrintfW(buffer, ARRAYSIZE(buffer), L"CHelloBrowserHost: %s: hr=0x%08X", pszWhere, (unsigned int)hr);
+	OutputDebugStringW(buffer);
+}
+
+static void LogText(PCWSTR pszWhere, PCWSTR pszText)
+{
+	WCHAR buffer[1024];
+	StringCchPrintfW(buffer, ARRAYSIZE(buffer), L"CHelloBrowserHost: %s: %s", pszWhere, pszText ? pszText : L"(null)");
 	OutputDebugStringW(buffer);
 }
 
@@ -57,8 +64,84 @@ DirectUI::IClassInfo* CHelloBrowserHost::GetClassInfoW()
 	return s_pClassInfo;
 }
 
+void CHelloBrowserHost::SetFolderPath(PCWSTR pszFolderPath)
+{
+	_folderPath = pszFolderPath ? pszFolderPath : L"";
+	LogText(L"SetFolderPath", _folderPath.c_str());
+
+	if (_browser)
+	{
+		NavigateToTarget();
+	}
+}
+
+HRESULT CHelloBrowserHost::NavigateToTarget()
+{
+	if (!_browser)
+	{
+		return E_UNEXPECTED;
+	}
+
+	std::wstring target;
+	if (!_folderPath.empty())
+	{
+		std::wstring index = _folderPath;
+		if (!index.empty() && index.back() != L'\\')
+		{
+			index += L'\\';
+		}
+		index += L"index.html";
+
+		DWORD attrs = GetFileAttributesW(index.c_str());
+		if (attrs != INVALID_FILE_ATTRIBUTES && !(attrs & FILE_ATTRIBUTE_DIRECTORY))
+		{
+			target = index;
+			LogText(L"using folder page", target.c_str());
+		}
+		else
+		{
+			LogText(L"folder index.html missing", index.c_str());
+		}
+	}
+	else
+	{
+		LogText(L"no folder path", L"using built-in page");
+	}
+
+	if (target.empty())
+	{
+		WCHAR szModule[MAX_PATH];
+		DWORD cch = GetModuleFileNameW(g_hInst, szModule, ARRAYSIZE(szModule));
+		if (cch == 0 || cch >= ARRAYSIZE(szModule))
+		{
+			LogHr(L"GetModuleFileNameW", HRESULT_FROM_WIN32(GetLastError()));
+			return E_FAIL;
+		}
+		PathRemoveFileSpecW(szModule);
+		target = szModule;
+		target += L"\\builtin.html";
+		LogText(L"using built-in page", target.c_str());
+	}
+
+	WCHAR szUrl[4096];
+	DWORD cchUrl = ARRAYSIZE(szUrl);
+	HRESULT hr = UrlCreateFromPathW(target.c_str(), szUrl, &cchUrl, 0);
+	LogHr(L"UrlCreateFromPathW", hr);
+	if (FAILED(hr))
+	{
+		return hr;
+	}
+
+	CComBSTR bstrUrl(szUrl);
+	hr = _browser->Navigate(bstrUrl, nullptr, nullptr, nullptr, nullptr);
+	LogHr(L"IWebBrowser2::Navigate", hr);
+	return hr;
+}
+
 HWND CHelloBrowserHost::CreateHWND(HWND hwndParent)
 {
+	LogText(L"CreateHWND", L"start");
+
 	if (!AtlAxWinInit())
 	{
 		LogHr(L"AtlAxWinInit", HRESULT_FROM_WIN32(GetLastError()));
@@ -98,36 +181,8 @@ HWND CHelloBrowserHost::CreateHWND(HWND hwndParent)
 		LogHr(L"IWebBrowser2::put_Silent", hr);
 	}
 
-	WCHAR szPath[MAX_PATH];
-	DWORD cch = GetModuleFileNameW(g_hInst, szPath, ARRAYSIZE(szPath));
-	if (cch == 0 || cch >= ARRAYSIZE(szPath))
-	{
-		LogHr(L"GetModuleFileNameW", HRESULT_FROM_WIN32(GetLastError()));
-	}
-	else
-	{
-		PathRemoveFileSpecW(szPath);
-		PathAppendW(szPath, L"index.html");
-
-		WCHAR szUrl[4096];
-		DWORD cchUrl = ARRAYSIZE(szUrl);
-		hr = UrlCreateFromPathW(szPath, szUrl, &cchUrl, 0);
-		if (SUCCEEDED(hr))
-		{
-			CComBSTR bstrUrl(szUrl);
-			hr = _browser->Navigate(bstrUrl, nullptr, nullptr, nullptr, nullptr);
-			if (FAILED(hr))
-			{
-				LogHr(L"IWebBrowser2::Navigate", hr);
-			}
-		}
-		else
-		{
-			LogHr(L"UrlCreateFromPathW", hr);
-		}
-	}
-
 	_hwndAx = hwnd;
+	NavigateToTarget();
 	return hwnd;
 }
 

@@ -46,6 +46,8 @@ public:
 	HRESULT STDMETHODCALLTYPE GetSite(REFIID riid, void** ppvSite) override;
 
 private:
+	void UpdateFolderPath();
+	class CHelloBrowserHost* FindBrowserHost();
 	IUnknown* _site;
 	bool _processInit;
 	bool _threadInit;
